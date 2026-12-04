@@ -1,4 +1,4 @@
-**Practice Setup**
+/* Practice Setup */
 1. WHERE: machine and alarm where temperature is over 100 and status is Active.
 2. ORDER BY: all columns, lowest temperature first.
 3. GROUP BY: count the rows for each alarm.
@@ -6,35 +6,36 @@
 5. INSERT: add Mixer3, Jam, 90, Active.
 6. UPDATE: set Mixer1's status to Cleared.
 
-**My Attempt**
-1. SELECT * FROM alarm_log
+-- ===== My Attempt =====
+-- SELECT * FROM alarm_log
 WHERE status = 'Active' AND temperature > 100;
 
-2. SELECT * FROM alarm_log ORDER BY temperature ASC;
+SELECT * FROM alarm_log ORDER BY temperature ASC;
 
-3. SELECT status, COUNT(*) FROM alarm_log GROUP BY alarm;
+SELECT status, COUNT(*) FROM alarm_log GROUP BY alarm;
 
-4. CREATE TABLE machines (machine TEXT, area TEXT);
+CREATE TABLE machines (machine TEXT, area TEXT);
 INSERT INTO machines VALUES
 ('Oven1','Baking'), ('Oven2','Baking'), ('Mixer1','Prep'),
 ('Mixer2','Prep'), ('Conveyor1','Packaging');
 
-5. INSERT INTO alarm_log (machine, alarm, temperature, status)
+INSERT INTO alarm_log (machine, alarm, temperature, status)
 VALUES ('Mixer3', 'Jam', 90, 'Active');
 
-6. UPDATE alarm_log SET status = 'Cleared' WHERE id = 5;
+UPDATE alarm_log SET status = 'Cleared' WHERE id = 5;
 
-**Corrected**
+-- ===== Corrected =====
+--
 
-1. SELECT machine, alarm
+SELECT machine, alarm
 FROM alarm_log
 WHERE status = 'Active' AND temperature > 100;
 
-3. SELECT alarm, COUNT(*)
+SELECT alarm, COUNT(*)
 FROM alarm_log
 GROUP BY alarm;
 
-4. SELECT alarm_log.machine, machines.area, alarm_log.status
+SELECT alarm_log.machine, machines.area, alarm_log.status
 FROM alarm_log
 JOIN machines
   ON alarm_log.machine = machines.machine;
